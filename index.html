@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ArtSpace — дизайнер Алексей. Сайты, логотипы, презентации, оформление соцсетей.">
+<title>ArtSpace — Дизайнер Алексей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#1c1c1c #0a0a0a}
+body{background:#0a0a0a;color:#f0ede8;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-family:'Cormorant Garamond',serif}
+
+/* NAV */
+nav.as-nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:22px 48px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,10,10,.75);border-bottom:1px solid #1c1c1c;transition:transform .4s}
+nav.as-nav.up{transform:translateY(-100%)}
+.as-nav .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;letter-spacing:3.5px;text-transform:uppercase;color:#f0ede8;text-decoration:none}
+.as-nav .logo span{color:#c8b89a}
+.as-nav .nl{display:flex;gap:30px;align-items:center}
+.as-nav .nl a{font-family:'Syne',sans-serif;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:#6a6660;text-decoration:none;transition:color .3s;position:relative}
+.as-nav .nl a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:#c8b89a;transition:width .3s}
+.as-nav .nl a:hover{color:#f0ede8}.as-nav .nl a:hover::after{width:100%}
+.as-nav .nt{display:none;background:none;border:none;padding:8px;cursor:pointer;position:relative;z-index:210;width:40px;height:40px;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.as-nav .nt span{display:block;width:24px;height:1.5px;background:#f0ede8;transition:transform .35s ease,opacity .25s ease;transform-origin:center}
+.as-nav .nt.on span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.as-nav .nt.on span:nth-child(2){opacity:0}
+.as-nav .nt.on span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.as-mob{display:none;position:fixed;inset:0;z-index:205;background:rgba(10,10,10,.98);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.as-mob.on{opacity:1;pointer-events:all}
+.as-mob .links{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:32px}
+.as-mob .links a{font-family:'Syne',sans-serif;font-size:20px;letter-spacing:4px;text-transform:uppercase;color:#6a6660;text-decoration:none;transition:color .3s,transform .3s;opacity:0;transform:translateY(20px)}
+.as-mob.on .links a{opacity:1;transform:none}
+.as-mob.on .links a:nth-child(1){transition-delay:.1s}
+.as-mob.on .links a:nth-child(2){transition-delay:.15s}
+.as-mob.on .links a:nth-child(3){transition-delay:.2s}
+.as-mob.on .links a:nth-child(4){transition-delay:.25s}
+.as-mob.on .links a:nth-child(5){transition-delay:.3s}
+.as-mob .links a:hover{color:#c8b89a}
+@media(max-width:768px){
+  nav.as-nav{padding:15px 20px}
+  .as-nav .nt{display:flex}
+  .as-nav .nl{display:none}
+  .as-mob{display:block}
+}
+
+}
+}
+
+
+/* ─── PORTFOLIO ─── */
+.port-sec{padding:120px 48px;border-top:1px solid #1c1c1c;background:#0a0a0a}
+.port-sec *{box-sizing:border-box}
+.port-sec .sh{text-align:center;margin-bottom:64px}
+.port-sec .sl{font-family:'Syne',sans-serif;font-size:10.5px;letter-spacing:6px;text-transform:uppercase;color:#6a6660;margin-bottom:18px}
+.port-sec .st{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(30px,5vw,54px);letter-spacing:-1px;color:#f0ede8}
+.port-sec .sd{width:54px;height:1px;background:#c8b89a;margin:22px auto 0}
+.port-sec .cat-label{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#c8b89a;margin-bottom:28px;opacity:.75}
+.port-sec .cat-label.second{margin-top:64px}
+.port-sec .carousel-wrap{position:relative;margin-bottom:12px}
+.port-sec .carousel{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 0 20px;scrollbar-width:thin;scrollbar-color:#1c1c1c transparent}
+.port-sec .carousel::-webkit-scrollbar{height:3px}
+.port-sec .carousel::-webkit-scrollbar-thumb{background:#1c1c1c}
+.port-sec .card{scroll-snap-align:start;border-radius:12px;overflow:hidden;position:relative;border:1px solid #1c1c1c;cursor:pointer;transition:border-color .4s,transform .5s cubic-bezier(.16,1,.3,1);background:#111}
+.port-sec .card:hover{border-color:rgba(200,184,154,.45);transform:translateY(-8px)}
+.port-sec .card-img{width:100%;height:100%;background-size:cover;background-position:center;transition:transform .6s cubic-bezier(.16,1,.3,1),filter .5s}
+.port-sec .card:hover .card-img{transform:scale(1.05);filter:brightness(.7)}
+.port-sec .card-sq{flex:0 0 340px;aspect-ratio:1/1}
+.port-sec .card-w{flex:0 0 480px;aspect-ratio:16/9}
+.port-sec .card-v{flex:0 0 300px;aspect-ratio:3/4}
+.port-sec .rv{opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.port-sec .rv.on{opacity:1;transform:none}
+.port-sec .card-stagger .card{opacity:0;transform:translateY(40px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1),border-color .4s}
+.port-sec .card-stagger.on .card{opacity:1;transform:none}
+.port-sec .card-stagger.on .card:nth-child(1){transition-delay:0s}
+.port-sec .card-stagger.on .card:nth-child(2){transition-delay:.08s}
+.port-sec .card-stagger.on .card:nth-child(3){transition-delay:.16s}
+.port-sec .card-stagger.on .card:nth-child(4){transition-delay:.24s}
+.port-sec .card-stagger.on .card:nth-child(5){transition-delay:.32s}
+@media(max-width:1024px){.port-sec .card-w{flex:0 0 380px}}
+@media(max-width:768px){.port-sec{padding:80px 20px}.port-sec .card-sq{flex:0 0 260px}.port-sec .card-w{flex:0 0 300px}.port-sec .card-v{flex:0 0 240px}.port-sec .carousel{gap:14px}}
+
+.port-sec .card-link{flex:0 0 480px;aspect-ratio:16/9;scroll-snap-align:start;border-radius:12px;overflow:hidden;position:relative;border:1px solid #1c1c1c;text-decoration:none;cursor:pointer;transition:border-color .4s,transform .5s cubic-bezier(.16,1,.3,1);background:linear-gradient(135deg,#161616 0%,#0c0c0c 100%);display:flex;flex-direction:column;justify-content:space-between;padding:32px;color:#f0ede8}
+.port-sec .card-link::before{content:'';position:absolute;top:-50%;right:-30%;width:80%;height:200%;background:radial-gradient(circle,rgba(200,184,154,.08) 0%,transparent 60%);opacity:0;transition:opacity .5s;pointer-events:none}
+.port-sec .card-link:hover{border-color:rgba(200,184,154,.55);transform:translateY(-8px)}
+.port-sec .card-link:hover::before{opacity:1}
+.port-sec .card-link .cl-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.port-sec .card-link .cl-num{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:#c8b89a;opacity:.55}
+.port-sec .card-link .cl-arrow{width:42px;height:42px;border:1px solid #1c1c1c;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .4s;color:#c8b89a;flex-shrink:0}
+.port-sec .card-link:hover .cl-arrow{border-color:#c8b89a;background:#c8b89a;color:#0a0a0a;transform:rotate(-45deg)}
+.port-sec .card-link .cl-arrow svg{width:16px;height:16px}
+.port-sec .card-link .cl-bottom{position:relative;z-index:1}
+.port-sec .card-link .cl-tag{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#6a6660;margin-bottom:12px;opacity:.7}
+.port-sec .card-link .cl-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.5px;line-height:1.15;color:#f0ede8;margin-bottom:8px;transition:color .3s}
+.port-sec .card-link:hover .cl-title{color:#c8b89a}
+.port-sec .card-link .cl-url{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:#6a6660;opacity:.8}
+@media(max-width:1024px){.port-sec .card-link{flex:0 0 380px;padding:26px}.port-sec .card-link .cl-title{font-size:20px}}
+@media(max-width:768px){.port-sec .card-link{flex:0 0 300px;padding:22px}.port-sec .card-link .cl-title{font-size:18px}}
+
+
+.port-sec .carousel-wrap{position:relative;margin-bottom:12px}
+
+
+
+
+
+@media(max-width:768px){
+  .port-sec .carousel{flex-direction:column;overflow-x:visible;scroll-snap-type:none;padding:0;gap:18px;align-items:center}
+  .port-sec .card-sq,.port-sec .card-w,.port-sec .card-link{flex:0 0 auto;width:100%}
+  .port-sec .card-v{flex:0 0 auto;width:75%;max-width:260px}
+  .port-sec .card-link{aspect-ratio:auto;padding:24px;min-height:160px}
+}
+
+.port-sec .card-v-top .card-img{background-position:top center!important}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:768px){
+  
+  
+  
+  
+}
+
+/* ─── CONTACT ─── */
+.contact-sec{padding:120px 48px;border-top:1px solid #1c1c1c;background:#0a0a0a;text-align:center;position:relative;overflow:hidden}
+.contact-sec *{box-sizing:border-box}
+.contact-sec::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(200,184,154,.04) 0%,transparent 70%);pointer-events:none}
+.contact-sec .rv{opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.contact-sec .rv.on{opacity:1;transform:none}
+.contact-tag{font-family:'Syne',sans-serif;font-size:10.5px;letter-spacing:6px;text-transform:uppercase;color:#6a6660;margin-bottom:20px;position:relative;z-index:1}
+.contact-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(28px,5vw,52px);letter-spacing:-1px;margin-bottom:16px;line-height:1.15;color:#f0ede8;position:relative;z-index:1}
+.contact-title em{color:#c8b89a;font-style:normal}
+.contact-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(17px,2vw,22px);color:#6a6660;font-style:italic;font-weight:300;max-width:560px;margin:0 auto 48px;line-height:1.7;position:relative;z-index:1}
+.contact-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:52px;position:relative;z-index:1}
+.cbtn{display:inline-flex;align-items:center;gap:10px;padding:17px 40px;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;transition:all .4s;position:relative;overflow:hidden}
+.cbtn-primary{background:#c8b89a;color:#0a0a0a;border:1px solid #c8b89a}
+.cbtn-primary:hover{background:#e2d5bf;transform:translateY(-2px);box-shadow:0 14px 44px rgba(200,184,154,.15)}
+.cbtn-outline{background:transparent;color:#c8b89a;border:1px solid #c8b89a}
+.cbtn-outline::before{content:'';position:absolute;inset:0;background:#c8b89a;transform:translateX(-101%);transition:transform .4s cubic-bezier(.16,1,.3,1);z-index:-1}
+.cbtn-outline:hover{color:#0a0a0a}.cbtn-outline:hover::before{transform:none}
+.cbtn svg{width:18px;height:18px}
+.contact-line{width:48px;height:1px;background:#c8b89a;opacity:.3;margin:28px auto 0;position:relative;z-index:1}
+.contact-copy{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:2px;color:#6a6660;margin-top:28px;opacity:.5;position:relative;z-index:1}
+@media(max-width:768px){.contact-sec{padding:80px 20px}.cbtn{padding:14px 28px;font-size:11.5px;letter-spacing:2px}.contact-btns{flex-direction:column;align-items:center}}
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav class="as-nav" id="asNav">
+  <a href="#hero" class="logo">Art<span>Space</span></a>
+  <button class="nt" id="asNt" aria-label="Меню"><span></span><span></span><span></span></button>
+  <div class="nl">
+    <a href="#services">Услуги</a>
+    <a href="#portfolio">Портфолио</a>
+    <a href="#about">Обо мне</a>
+    <a href="#contact">Контакт</a>
+    <a href="https://t.me/productsl" target="_blank" rel="noopener">Telegram</a>
+  </div>
+</nav>
+
+<div class="as-mob" id="asMob">
+  <div class="links">
+    <a href="#services" onclick="asCloseNav()">Услуги</a>
+    <a href="#portfolio" onclick="asCloseNav()">Портфолио</a>
+    <a href="#about" onclick="asCloseNav()">Обо мне</a>
+    <a href="#contact" onclick="asCloseNav()">Контакт</a>
+    <a href="https://t.me/productsl" target="_blank" rel="noopener" onclick="asCloseNav()">Telegram</a>
+  </div>
+</div>
+
+<!-- ── BLOCK 1: HERO 3D ── -->
+<section id="hero">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Syne:wght@400;500;600;700;800&display=swap');
+.as-hero *{margin:0;padding:0;box-sizing:border-box}
+.as-hero{--bg:#0a0a0a;--text:#f0ede8;--muted:#6a6660;--accent:#c8b89a;--accent2:#e2d5bf;--D:'Syne',sans-serif;--B:'Cormorant Garamond',serif;
+  position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 24px 90px;overflow:hidden;background:#0a0a0a;font-family:var(--B)}
+.as-hero canvas{position:absolute!important;inset:0;width:100%!important;height:100%!important;z-index:0;display:block}
+.as-hero .grain{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px}
+.as-hero .hero-content{position:relative;z-index:2}
+.as-hero .htag{font-family:var(--D);font-size:10.5px;letter-spacing:7px;text-transform:uppercase;color:var(--muted);margin-bottom:44px;opacity:0;animation:asFu .8s 1.8s both}
+.as-hero .htitle{font-family:var(--D);font-weight:800;font-size:clamp(60px,11vw,148px);line-height:.88;letter-spacing:-3px;margin-bottom:28px;color:var(--text);opacity:0;animation:asFu 1s 2s both}
+.as-hero .htitle .a{color:var(--accent)}
+.as-hero .hsub{font-family:var(--B);font-size:clamp(18px,2.4vw,27px);font-weight:300;color:var(--muted);margin-bottom:14px;font-style:italic;opacity:0;animation:asFu .8s 2.2s both}
+.as-hero .hname{font-family:var(--D);font-size:13px;font-weight:500;letter-spacing:5px;text-transform:uppercase;color:var(--accent);margin-bottom:58px;opacity:0;animation:asFu .8s 2.4s both}
+.as-hero .hero-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center}
+.as-hero .hbtn{display:inline-flex;align-items:center;gap:12px;padding:15px 42px;border:1px solid var(--accent);color:var(--accent);font-family:var(--D);font-size:12.5px;font-weight:600;letter-spacing:3px;text-transform:uppercase;text-decoration:none;position:relative;overflow:hidden;transition:color .4s;background:rgba(10,10,10,.3);backdrop-filter:blur(4px);opacity:0;animation:asFu .8s 2.6s both}
+.as-hero .hbtn-phone{animation-delay:2.8s}
+.as-hero .hbtn::before{content:'';position:absolute;inset:0;background:var(--accent);transform:translateX(-101%);transition:transform .4s cubic-bezier(.16,1,.3,1);z-index:-1}
+.as-hero .hbtn:hover{color:var(--bg)}.as-hero .hbtn:hover::before{transform:none}
+.as-hero .hbtn svg{width:15px;height:15px;transition:transform .3s}.as-hero .hbtn:hover svg{transform:translateX(4px)}
+@keyframes asFu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.as-hero .loader{position:absolute;inset:0;z-index:5;background:#0a0a0a;display:flex;align-items:center;justify-content:center;transition:opacity .8s;pointer-events:none}
+.as-hero .loader.gone{opacity:0}
+.as-hero .loader-ring{width:50px;height:50px;border:1px solid rgba(200,184,154,.15);border-top-color:var(--accent);border-radius:50%;animation:asSpin 1s linear infinite}
+@keyframes asSpin{to{transform:rotate(360deg)}}
+@media(max-width:768px){
+  .as-hero{padding:100px 16px 70px}
+  .as-hero .htitle{font-size:clamp(42px,13vw,60px);letter-spacing:-2px}
+  .as-hero .hsub{font-size:clamp(16px,4vw,20px)}
+  .as-hero .hname{font-size:11px;letter-spacing:3px;margin-bottom:44px}
+  .as-hero .hbtn{padding:13px 28px;font-size:11px;letter-spacing:2px}
+  .as-hero .hero-btns{flex-direction:column;gap:12px}
+}
+</style>
+
+<div class="as-hero" id="asHero">
+  <div class="loader" id="asLoader"><div class="loader-ring"></div></div>
+  <div class="grain"></div>
+  <div class="hero-content">
+    <p class="htag">Creative Design Studio</p>
+    <h1 class="htitle">Art<span class="a">Space</span></h1>
+    <p class="hsub">Визуальные решения, которые говорят за вас</p>
+    <p class="hname">Дизайнер — Алексей</p>
+    <div class="hero-btns">
+      <a href="https://t.me/productsl" target="_blank" rel="noopener" class="hbtn">
+        Написать в Telegram
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="tel:+79996267309" class="hbtn hbtn-phone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +7 999 626-73-09
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function initThree(){
+    var hero=document.getElementById('asHero');
+    var loader=document.getElementById('asLoader');
+    if(!hero||!window.THREE){return}
+
+    var scene=new THREE.Scene();
+    scene.fog=new THREE.FogExp2(0x0a0a0a,0.06);
+    var camera=new THREE.PerspectiveCamera(60,hero.clientWidth/hero.clientHeight,0.1,100);
+    camera.position.z=14;
+
+    var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    renderer.setSize(hero.clientWidth,hero.clientHeight);
+    renderer.setClearColor(0x000000,0);
+    hero.insertBefore(renderer.domElement,hero.firstChild);
+
+    var accent=new THREE.Color(0xc8b89a);
+    var group=new THREE.Group();
+    scene.add(group);
+
+    // Floating wireframe geometric shapes (design theme - abstract polygons)
+    var geometries=[
+      new THREE.IcosahedronGeometry(1.6,0),
+      new THREE.OctahedronGeometry(1.4,0),
+      new THREE.TetrahedronGeometry(1.5,0),
+      new THREE.DodecahedronGeometry(1.3,0),
+      new THREE.TorusGeometry(1.1,0.3,8,16)
+    ];
+    var shapes=[];
+    for(var i=0;i<14;i++){
+      var geo=geometries[i%geometries.length];
+      var mat=new THREE.MeshBasicMaterial({color:accent,wireframe:true,transparent:true,opacity:0.18+Math.random()*0.15});
+      var mesh=new THREE.Mesh(geo,mat);
+      mesh.position.set((Math.random()-0.5)*22,(Math.random()-0.5)*16,(Math.random()-0.5)*12-4);
+      var s=0.5+Math.random()*1.1;mesh.scale.set(s,s,s);
+      mesh.userData={rx:(Math.random()-0.5)*0.006,ry:(Math.random()-0.5)*0.006,fy:Math.random()*Math.PI*2,fs:0.2+Math.random()*0.3};
+      group.add(mesh);shapes.push(mesh);
+    }
+
+    // Particle field
+    var pCount=600;
+    var pGeo=new THREE.BufferGeometry();
+    var pPos=new Float32Array(pCount*3);
+    for(var j=0;j<pCount;j++){
+      pPos[j*3]=(Math.random()-0.5)*40;
+      pPos[j*3+1]=(Math.random()-0.5)*30;
+      pPos[j*3+2]=(Math.random()-0.5)*30-5;
+    }
+    pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+    var pMat=new THREE.PointsMaterial({color:accent,size:0.05,transparent:true,opacity:0.6});
+    var particles=new THREE.Points(pGeo,pMat);
+    scene.add(particles);
+
+    // Mouse parallax
+    var mx=0,my=0,tmx=0,tmy=0;
+    hero.addEventListener('mousemove',function(e){
+      var r=hero.getBoundingClientRect();
+      tmx=((e.clientX-r.left)/r.width-0.5)*2;
+      tmy=((e.clientY-r.top)/r.height-0.5)*2;
+    });
+
+    var t=0;
+    function animate(){
+      requestAnimationFrame(animate);
+      t+=0.01;
+      mx+=(tmx-mx)*0.04;my+=(tmy-my)*0.04;
+      for(var k=0;k<shapes.length;k++){
+        var m=shapes[k];
+        m.rotation.x+=m.userData.rx;
+        m.rotation.y+=m.userData.ry;
+        m.position.y+=Math.sin(t+m.userData.fy)*0.004*m.userData.fs;
+      }
+      group.rotation.y=mx*0.18;
+      group.rotation.x=my*0.12;
+      particles.rotation.y+=0.0004;
+      camera.position.x+=(mx*1.4-camera.position.x)*0.04;
+      camera.position.y+=(-my*1.0-camera.position.y)*0.04;
+      camera.lookAt(0,0,0);
+      renderer.render(scene,camera);
+    }
+    animate();
+
+    // Hide loader
+    setTimeout(function(){loader.classList.add('gone')},400);
+
+    // Resize
+    window.addEventListener('resize',function(){
+      camera.aspect=hero.clientWidth/hero.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(hero.clientWidth,hero.clientHeight);
+    });
+  }
+
+  // Load Three.js then init
+  if(window.THREE){initThree()}
+  else{
+    var s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.onload=initThree;
+    s.onerror=function(){var l=document.getElementById('asLoader');if(l)l.classList.add('gone')};
+    document.head.appendChild(s);
+  }
+})();
+</script>
+</section>
+
+<!-- ── BLOCK 2: SERVICES + ABOUT ── -->
+<style>
+.as-svc{--bg:#0a0a0a;--text:#f0ede8;--muted:#6a6660;--accent:#c8b89a;--border:#1c1c1c;--D:'Syne',sans-serif;--B:'Cormorant Garamond',serif;
+  font-family:var(--B);background:var(--bg);color:var(--text);padding:120px 48px}
+.as-svc *{margin:0;padding:0;box-sizing:border-box}
+.as-svc .rv{opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.as-svc .rv.on{opacity:1;transform:none}
+.as-svc .rvl{opacity:0;transform:translateX(-60px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.as-svc .rvl.on{opacity:1;transform:none}
+.as-svc .rvr{opacity:0;transform:translateX(60px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.as-svc .rvr.on{opacity:1;transform:none}
+.as-svc .sh{text-align:center;margin-bottom:72px}
+.as-svc .sl{font-family:var(--D);font-size:10.5px;letter-spacing:6px;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.as-svc .st{font-family:var(--D);font-weight:700;font-size:clamp(30px,5vw,54px);letter-spacing:-1px;color:var(--text)}
+.as-svc .sd{width:54px;height:1px;background:var(--accent);margin:22px auto 0}
+.as-svc .svc-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.as-svc .svc-list{list-style:none;counter-reset:svc}
+.as-svc .svc-list li{counter-increment:svc;padding:24px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:18px;transition:padding-left .35s,border-color .35s;cursor:default;opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1),padding-left .35s,border-color .35s}
+.as-svc .stagger.on .svc-list li{opacity:1;transform:none}
+.as-svc .stagger.on .svc-list li:nth-child(1){transition-delay:.05s}.as-svc .stagger.on .svc-list li:nth-child(2){transition-delay:.1s}.as-svc .stagger.on .svc-list li:nth-child(3){transition-delay:.15s}.as-svc .stagger.on .svc-list li:nth-child(4){transition-delay:.2s}.as-svc .stagger.on .svc-list li:nth-child(5){transition-delay:.25s}.as-svc .stagger.on .svc-list li:nth-child(6){transition-delay:.3s}.as-svc .stagger.on .svc-list li:nth-child(7){transition-delay:.35s}.as-svc .stagger.on .svc-list li:nth-child(8){transition-delay:.4s}
+.as-svc .svc-list li:first-child{border-top:1px solid var(--border)}
+.as-svc .svc-list li:hover{padding-left:10px;border-color:rgba(200,184,154,.25)}
+.as-svc .svc-list li::before{content:counter(svc,decimal-leading-zero);font-family:var(--D);font-size:12px;font-weight:700;color:var(--accent);opacity:.45;min-width:24px;padding-top:3px;transition:opacity .3s}
+.as-svc .svc-list li:hover::before{opacity:.9}
+.as-svc .svc-name{font-family:var(--D);font-weight:600;font-size:16px;letter-spacing:.5px;line-height:1.5;transition:color .3s}
+.as-svc .svc-list li:hover .svc-name{color:var(--accent)}
+.as-svc .about-text{position:relative;padding-left:28px}
+.as-svc .about-text::before{content:'';position:absolute;left:0;top:6px;width:3px;height:60px;background:var(--accent);opacity:.35;border-radius:2px}
+.as-svc .about-text p{font-family:var(--B);font-size:20px;line-height:1.85;color:var(--muted);margin-bottom:20px}
+.as-svc .about-text p:first-child{font-size:26px;color:var(--text);font-style:italic;font-weight:300;line-height:1.6}
+.as-svc .about-tag{display:inline-block;margin-top:12px;font-family:var(--D);font-size:10.5px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);opacity:.6;border:1px solid rgba(200,184,154,.2);padding:8px 18px}
+@media(max-width:1024px){.as-svc .svc-wrap{grid-template-columns:1fr;gap:56px}}
+@media(max-width:768px){.as-svc{padding:80px 20px}}
+</style>
+
+<section class="as-svc" id="services">
+  <div class="sh rv">
+    <p class="sl">Что я делаю</p>
+    <h2 class="st">Мои услуги</h2>
+    <div class="sd"></div>
+  </div>
+  <div class="svc-wrap">
+    <div class="stagger rv">
+      <ul class="svc-list">
+        <li><span class="svc-name">Разработка сайтов + дизайн</span></li>
+        <li><span class="svc-name">Оформление сторис, постов, обложек, соцсетей</span></li>
+        <li><span class="svc-name">Разработка логотипов / аватарок</span></li>
+        <li><span class="svc-name">Редактирование / создание фото с помощью ИИ</span></li>
+        <li><span class="svc-name">Улучшение качества фотографий</span></li>
+        <li><span class="svc-name">Создание дизайна визиток, наклеек, меню, баннеров</span></li>
+        <li><span class="svc-name">Создание / редактирование презентаций в разных форматах</span></li>
+        <li><span class="svc-name">Индивидуальные заказы</span></li>
+      </ul>
+    </div>
+    <div class="about-text rvr" id="about">
+      <p>Обо мне</p>
+      <p>Я — специалист с большим опытом работы в области дизайна и разработки. У меня много положительных отзывов от клиентов, а также я зарегистрирован на платформе Профи.ру, где вы можете ознакомиться с множеством отзывов о моей работе.</p>
+      <p>Я гарантирую защиту сделки и высокое качество выполнения всех заказов. Обращайтесь, и я помогу вам реализовать ваши идеи!</p>
+      <span class="about-tag">Профи.ру — проверенный специалист</span>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var revs=document.querySelectorAll('.as-svc .rv, .as-svc .rvl, .as-svc .rvr, .as-svc .stagger');
+  var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');obs.unobserve(x.target)}})},{threshold:.12});
+  revs.forEach(function(e){obs.observe(e)});
+})();
+</script>
+
+<!-- ── BLOCK 3: PORTFOLIO ── -->
+
+
+
+<!-- ── PORTFOLIO ── -->
+<section class="port-sec" id="portfolio">
+  <div class="sh rv">
+    <p class="sl">Избранные работы</p>
+    <h2 class="st">Портфолио</h2>
+    <div class="sd"></div>
+  </div>
+
+  <p class="cat-label rv">Разработка сайтов + дизайн</p>
+  <div class="carousel-wrap">
+    <div class="carousel card-stagger rv"><a href="https://visagistt.tilda.ws" target="_blank" rel="noopener" class="card-link"><div class="cl-top"><span class="cl-num">№ 01</span><div class="cl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div><div class="cl-bottom"><p class="cl-tag">WEBSITE</p><h3 class="cl-title">Visagistt</h3><p class="cl-url">visagistt.tilda.ws</p></div></a><a href="https://veetquiz.tilda.ws" target="_blank" rel="noopener" class="card-link"><div class="cl-top"><span class="cl-num">№ 02</span><div class="cl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div><div class="cl-bottom"><p class="cl-tag">WEBSITE</p><h3 class="cl-title">Veet Quiz</h3><p class="cl-url">veetquiz.tilda.ws</p></div></a><a href="https://balletmusess.tilda.ws" target="_blank" rel="noopener" class="card-link"><div class="cl-top"><span class="cl-num">№ 03</span><div class="cl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div><div class="cl-bottom"><p class="cl-tag">WEBSITE</p><h3 class="cl-title">Ballet Muses</h3><p class="cl-url">balletmusess.tilda.ws</p></div></a><a href="https://masssag.github.io/masagist/" target="_blank" rel="noopener" class="card-link"><div class="cl-top"><span class="cl-num">№ 04</span><div class="cl-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></div><div class="cl-bottom"><p class="cl-tag">WEBSITE</p><h3 class="cl-title">Massagist</h3><p class="cl-url">masssag.github.io/masagist</p></div></a></div>
+  </div>
+
+  </div>
+  </div>
+
+  </div>
+  </div>
+</section>
+
+
+<!-- ── BLOCK 4: CONTACT ── -->
+<section id="contact" class="contact-sec">
+  <p class="contact-tag rv">Начнём сотрудничество</p>
+  <h2 class="contact-title rv">Есть идея?<br>Давайте сделаем её <em>реальностью</em></h2>
+  <p class="contact-sub rv">Напишите мне — обсудим задачу, сроки и стоимость. Гарантирую качество и защиту сделки.</p>
+  <div class="contact-btns rv">
+    <a href="https://t.me/productsl" target="_blank" rel="noopener" class="cbtn cbtn-primary">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.53 8.15l-1.85 8.72c-.14.62-.5.77-1.02.48l-2.82-2.08-1.36 1.31c-.15.15-.28.28-.57.28l.2-2.86 5.2-4.7c.23-.2-.05-.31-.35-.12l-6.43 4.05-2.77-.86c-.6-.19-.61-.6.13-.89l10.82-4.17c.5-.18.94.12.82.84z"/></svg>
+      Telegram
+    </a>
+    <a href="tel:+79996267309" class="cbtn cbtn-outline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      +7 999 626-73-09
+    </a>
+  </div>
+  <div class="contact-line"></div>
+  <p class="contact-copy">© 2026 ArtSpace — Алексей. Все права защищены.</p>
+</section>
+
+<script>
+// Global nav script
+(function(){
+  var nt=document.getElementById('asNt');
+  var mob=document.getElementById('asMob');
+  if(nt&&mob){
+    nt.addEventListener('click',function(){
+      nt.classList.toggle('on');
+      mob.classList.toggle('on');
+      document.body.style.overflow=mob.classList.contains('on')?'hidden':'';
+    });
+  }
+  window.asCloseNav=function(){
+    if(nt)nt.classList.remove('on');
+    if(mob)mob.classList.remove('on');
+    document.body.style.overflow='';
+  };
+  var ls=0,nav=document.getElementById('asNav');
+  window.addEventListener('scroll',function(){
+    var c=window.scrollY;
+    if(nav)nav.classList.toggle('up',c>ls&&c>80);
+    ls=c;
+  },{passive:true});
+})();
+
+// Portfolio scroll reveal
+(function(){
+  var pRevs=document.querySelectorAll('.port-sec .rv, .port-sec .card-stagger, .contact-sec .rv');
+  if(!pRevs.length)return;
+  var pObs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');pObs.unobserve(x.target)}})},{threshold:.12});
+  pRevs.forEach(function(e){pObs.observe(e)});
+})();
+
+</script>
+
+</body>
+</html>
